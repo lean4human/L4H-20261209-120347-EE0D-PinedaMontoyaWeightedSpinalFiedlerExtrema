@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120347-EE0D-PinedaMontoyaWeightedSpinalFiedlerExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T=(V,E)$ be a finite tree with at least two vertices. A spine is a diametral path containing every vertex of degree at least three. A tree with a spine is called spinal.\n\nFor positive edge weights $w$, give $T$ the weighted combinatorial Laplacian\n$$\n(L_wu)(v)=\\sum_{z:\\{v,z\\}\\in E} w_{\\{v,z\\}}\\bigl(u(v)-u(z)\\bigr).\n$$\nA Fiedler vector is any nonzero real eigenvector for the smallest positive eigenvalue of $L_w$.\n\nDoes every Fiedler vector $u$ of every spinal tree with arbitrary positive edge weights satisfy\n$$\nd_T(x,y)=\\operatorname{diam}(T)\n$$\nfor every global maximum vertex $x$ and every global minimum vertex $y$ of $u$? Does the same assertion hold at least when the weights are constant along each pendant path attached to a spine?",
+          "title": "Diametral Fiedler extrema in positively weighted spinal trees (Pineda Montoya et al., Question 9.1)",
+          "value": "The question asks whether the relationship between the locations of Fiedler extrema and the tree's diameter survives positive changes to edge conductances, even with the weights constrained on each pendant path."
+        },
+        "zh": {
+          "statement": "设 $T=(V,E)$ 是一棵至少有两个顶点的有限树。包含所有度数至少为三的顶点、且长度等于直径的路径称为脊。具有脊的树称为脊树。\n\n给每条边赋正权 $w$，加权组合拉普拉斯算子定义为\n$$\n(L_wu)(v)=\\sum_{z:\\{v,z\\}\\in E} w_{\\{v,z\\}}\\bigl(u(v)-u(z)\\bigr).\n$$\nFiedler 向量是 $L_w$ 的最小正特征值所对应的任意非零实特征向量。\n\n对于任意正权脊树及其任意 Fiedler 向量 $u$，是否对 $u$ 的任一全局最大值顶点 $x$ 和任一全局最小值顶点 $y$ 都满足下式？\n$$\nd_T(x,y)=\\operatorname{diam}(T).\n$$\n若要求沿附着在某条脊上的每条悬挂路径权重恒定，上述结论是否成立？",
+          "title": "正权脊树的 Fiedler 向量极值是否实现直径（Pineda Montoya 等，问题 9.1）",
+          "value": "这个问题考察改变边的正权重后，Fiedler 向量两端极值的位置是否仍由树的直径约束，以及限制每条悬挂路径内的权重能否保留这一性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santiago Pineda Montoya",
+          "Edisson Gallego González",
+          "Jaiberth Porras Barrera",
+          "Johan Heriberto Rúa Muñoz"
+        ],
+        "locator": "arXiv:2612.02764v1, §9, p. 17, Question 9.1 (both weighting regimes). Theorem A and Definition 1.1 appear in §1.2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz proved the unweighted Theorem A and posed both weighted extensions. The TrureTuring dossier supplies an exact five-vertex counterexample to both extensions. Lin and Shirazi's Type I construction supplies the spectral mechanism used in the dossier.",
+        "revision": "7578171058b208c6b441b4db1ea4ada7aafd6185",
+        "sha256": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f"
+      },
+      "state": "preparing",
+      "target_digest": "c476f546d1103f09b21a65bac01a4f97b8be91fe53a0b7cf7723faa1835942b5"
+    }
+  }
 }
