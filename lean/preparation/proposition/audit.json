@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two vertex tree is included. It has one positive Laplacian eigenvalue and its two vertices form a diameter.",
+      "clause": "finite-tree",
+      "conclusion": "Relabelling preserves the weighted operator, extrema membership and edge count distances that occur in the conclusion.",
+      "definitions": "A finite vertex set can be labelled by the initial segment of natural numbers of its cardinality. The simple graph carries undirected adjacency and excludes loops.",
+      "dependencies": "The finite graph and tree concepts use Mathlib. The correspondence uses transport along a finite relabelling.",
+      "hypotheses": "The lower bound on the vertex count and the tree condition encode the requirements in the opening sentence of the paper.",
+      "nonvacuity": "An edge on two vertices is a tree and provides an admissible input to each weighting regime.",
+      "quantifiers": "The target universally quantifies over the number of vertices and each simple graph on those vertices satisfying the tree property.",
+      "scope_and_credit": "The size restriction and graph convention come from the first paragraph of Section One, subsection One, of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there are no branching vertices, the membership test holds for every diameter path, including the two vertex path.",
+      "clause": "spine",
+      "conclusion": "Existence of such a path is precisely the spinal condition. The unrestricted branch accepts any witness to that existence.",
+      "definitions": "The witness is a simple walk with length equal to the natural graph diameter. Neighbour set cardinality is the degree on this finite graph.",
+      "dependencies": "Mathlib provides walk support, simple paths and graph diameter. Definition One dot One fixes the paper terminology.",
+      "hypotheses": "The ambient graph is a finite tree, so each pair of vertices is joined by a unique simple path and its length counts edges.",
+      "nonvacuity": "Ordinary paths and stars with at least two vertices admit a spine, since their branching vertices lie on a diameter path.",
+      "quantifiers": "Each chosen path is checked against every vertex, and a vertex of degree at least three must belong to its support.",
+      "scope_and_credit": "The spine definition is taken from the four original authors. The metric tree question uses a different operator and domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrary values on nonedges do not enter the sum. Setting every edge weight to one recovers the operator in the paper.",
+      "clause": "weighted-laplacian",
+      "conclusion": "The resulting coordinate is the weighted combinatorial Laplacian at the given vertex with the sign used by the ordinary combinatorial Laplacian.",
+      "definitions": "An adjacent term multiplies the edge weight by the evaluation vertex value minus the neighbour value. The operator uses counting measure.",
+      "dependencies": "The operator uses a finite sum over the labelled vertices. Its symmetric matrix and energy follow from weight symmetry.",
+      "hypotheses": "Symmetry and strict positivity on edges follow from the outer hypotheses, and terms at nonadjacent vertices are zero.",
+      "nonvacuity": "Unit weights and any strictly positive assignment to the edges give valid operators, including on the smallest allowed tree.",
+      "quantifiers": "For every real vertex function and each evaluation vertex, the sum runs over all vertices with adjacency selecting its terms.",
+      "scope_and_credit": "Section Nine asks for the positively weighted extension of the combinatorial operator defined on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes the zero test vector, which gives equality, and the main vector is explicitly required to be nonzero. Multiplicity is unrestricted.",
+      "clause": "first-positive-eigenvalue",
+      "conclusion": "The spectral theorem identifies the least energy per squared norm on the zero sum subspace with the least positive eigenvalue. The displayed eigenvector attains it.",
+      "definitions": "The pointwise eigenvector equation and the Rayleigh lower bound on the subspace orthogonal to constants express the smallest positive eigenvalue.",
+      "dependencies": "The correspondence uses the finite dimensional spectral theorem and the weighted energy identity on a connected graph.",
+      "hypotheses": "Positive weights and connectedness give a positive semidefinite symmetric Laplacian whose kernel consists of the constant vectors.",
+      "nonvacuity": "At least two vertices give a nonzero zero sum space, where the symmetric operator has a smallest eigenvalue and a real eigenvector.",
+      "quantifiers": "Every nonzero real vector and every positive candidate eigenvalue are tested, and the energy bound ranges over every zero sum real vector.",
+      "scope_and_credit": "The source defines Fiedler vectors as all nonzero real vectors for the second eigenvalue. The target uses the same definition for the positively weighted operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparisons allow all tied maximizers and minimizers, including when the eigenvalue has multiplicity greater than one.",
+      "clause": "all-extrema-pairs",
+      "conclusion": "The distance between the chosen maximum and minimum equals the graph diameter in the underlying tree.",
+      "definitions": "The first comparison makes the first vertex a global maximizer and the second makes the second vertex a global minimizer, both with weak inequalities.",
+      "dependencies": "Mathlib supplies graph distance and diameter. In a finite tree the distance is the number of edges in the unique path.",
+      "hypotheses": "The antecedent requires the given function to be a Fiedler vector in the weighting regime under review.",
+      "nonvacuity": "A real function on the nonempty finite vertex set attains its maximum and minimum. A nonzero zero sum vector takes both signs.",
+      "quantifiers": "The conclusion universally quantifies over both vertices, with separate tests against every vertex for global maximality and global minimality.",
+      "scope_and_credit": "This is the extremal assertion of Theorem A, carried over to the weighted settings asked for on page seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch includes assignments with ties, with unit weights or with unequal weights on a pendant path of length at least two.",
+      "clause": "arbitrary-positive-weights",
+      "conclusion": "The first conjunct is the affirmative assertion for arbitrary positive edge weights. It applies the common extrema predicate.",
+      "definitions": "Weights are represented by ordered vertex pairs with agreement in the two orientations of any edge, encoding one real number per edge.",
+      "dependencies": "The argument relies on the target definitions of spine and weighted combinatorial Fiedler extrema, with distance measured in edges.",
+      "hypotheses": "The graph must be a tree with at least two vertices, the edges must have positive weights, and a spine must exist.",
+      "nonvacuity": "For example, the two edges of a path on three vertices can receive distinct positive weights and the path is a spine.",
+      "quantifiers": "For every edge assignment the implication applies whenever the tree admits a spine, and its conclusion covers every Fiedler vector.",
+      "scope_and_credit": "The first alternative in Question Nine dot One is due to the four authors. The later Trureturing weighted counterexample also lies in this unrestricted domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a spine has no attachments the constancy condition is automatic. It also holds automatically for each one edge attachment.",
+      "clause": "constant-pendant-paths",
+      "conclusion": "The second conjunct is the affirmative assertion on the restricted domain, with exactly the same conclusion about every extremal pair.",
+      "definitions": "All attached paths are tested relative to that same witness. Weights can differ between separate paths and along edges of the spine.",
+      "dependencies": "The source decomposition of a tree relative to a spine is given in Lemma Two dot One, part b.",
+      "hypotheses": "The same finite tree and positive symmetric edge weight hypotheses apply, with the additional witness for constancy on each attached path.",
+      "nonvacuity": "Paths and stars provide feasible cases. The later five vertex counterexample also has a qualifying spine with a one edge attachment.",
+      "quantifiers": "The restricted implication asks for existence of a single path satisfying both the spine and pendant weight conditions for the given assignment.",
+      "scope_and_credit": "This is the alternative explicitly asked in Question Nine dot One. The Trureturing refutation directly addresses this alternative and thereby also answers the first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a leaf repeated comparisons are tautological. Excluding spine vertices allows distinct weights on paths attached at the same root.",
+      "clause": "pendant-attachment-weights",
+      "conclusion": "Equality at each internal vertex outside the spine propagates along the whole pendant path, including from the first edge at the root.",
+      "definitions": "By the spinal tree decomposition, each component off the spine has one attachment edge and forms a path continuing away from the spine root.",
+      "dependencies": "Definition One dot One and the subsequent attachment convention supply the root and tip. Lemma Two dot One gives the single connection to the spine.",
+      "hypotheses": "The graph is a tree and the spine contains every vertex of degree at least three. Orientation symmetry makes consecutive comparisons agree on shared edges.",
+      "nonvacuity": "Positive assignments constant on each attached path supply admissible weights, even when separate paths receive different values.",
+      "quantifiers": "At each vertex outside the chosen spine, the target compares the weights of every pair of incident edges.",
+      "scope_and_credit": "Constancy is per attached path as in the original restricted question, with the root edge included by the authors’ attachment convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63d8a0a7430eac6679dd7900aaa7f4b79b293a971a62c12f86348cc986b6d83b",
+  "repository": "lean4human/L4H-20261209-120347-EE0D-PinedaMontoyaWeightedSpinalFiedlerExtrema",
+  "reviewer_operation": "site-review-EBpNeHmjprQSfICDb9ptkJPVV4bkY0e0N2KumARv-jM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original manuscript fixes the finite tree, edge count distance, Laplacian and Fiedler vector on page one, defines a spine and states the complete extremal pair property on page two, and describes the attached paths on pages two, five and six. The original authors ask both positive weighted alternatives on page seventeen. The frozen manuscript spells out both regimes and the Lean target retains the original dimensions, witnesses, quantifiers and equality in two conjuncts. The independently posed metric tree question and the asymptotic questions have distinct domains and conclusions.",
+  "source_digest": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f",
+  "target_id": "proposition"
+}
