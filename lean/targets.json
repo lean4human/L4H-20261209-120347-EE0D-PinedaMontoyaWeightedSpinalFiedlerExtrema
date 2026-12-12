@@ -24,6 +24,30 @@
           "value": "这个问题考察改变边的正权重后，Fiedler 向量两端极值的位置是否仍由树的直径约束，以及限制每条悬挂路径内的权重能否保留这一性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Two vertex trees, equal extremal entries, multiple eigenvectors, trees with no pendant paths and single edge attachments are within scope.",
+        "correspondence": {
+          "conclusion": "For each Fiedler vector in each regime, every global maximum vertex and every global minimum vertex are separated by the unweighted diameter.",
+          "correspondence": "The finite tree is labelled by an initial segment of the natural numbers. The operator is given by the adjacent vertex sum. The positive eigenvalue and zero sum Rayleigh bound identify all vectors in the Fiedler eigenspace.",
+          "definitions": "A spine is a diameter length simple path containing all branching vertices. The weighted combinatorial Laplacian uses counting measure, and Fiedler vectors correspond to its first positive eigenvalue.",
+          "hypotheses": "The finite tree has at least two vertices and all edges have one positive weight each. The restricted branch requires one spine with constant weights within each attached pendant path.",
+          "reviewer": "site-review-EBpNeHmjprQSfICDb9ptkJPVV4bkY0e0N2KumARv-jM",
+          "scope": "The target houses the two affirmative assertions of Question Nine dot One. The restricted counterexample falls within the unrestricted domain as well. Question Nine dot Two is a separate question about metric trees.",
+          "source_statement": "Question Nine dot One on page seventeen asks whether the diametral extrema conclusion of Theorem A holds with arbitrary positive edge weights or at least with constant weights along each pendant path."
+        },
+        "dependencies": "The correspondence uses the original definition of spine, the pendant path decomposition, and the spectral theorem for positive weighted combinatorial Laplacians. The later refutation is a separate proof contribution.",
+        "domains": "Finite undirected simple trees with at least two vertices, real positive edge weights, real vertex functions and distances counted in edges.",
+        "evidence": {
+          "audit_sha256": "51ba8c53fb5940088999a535ec7cacf6fdec65d57d6c28ccb0d85c9c2d05304e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63d8a0a7430eac6679dd7900aaa7f4b79b293a971a62c12f86348cc986b6d83b"
+        },
+        "nonvacuity": "A two vertex edge with positive weight meets the tree and weight hypotheses and has a nonzero Fiedler vector. The archived five vertex witness also meets the restricted hypotheses.",
+        "preparer": "site-publication-7578171058b208c6b441b4db1ea4ada7aafd6185",
+        "reviewer": "site-review-EBpNeHmjprQSfICDb9ptkJPVV4bkY0e0N2KumARv-jM",
+        "source_sha256": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f",
+        "target_digest": "c476f546d1103f09b21a65bac01a4f97b8be91fe53a0b7cf7723faa1835942b5"
+      },
       "source": {
         "authors": [
           "Santiago Pineda Montoya",
@@ -37,7 +61,7 @@
         "revision": "7578171058b208c6b441b4db1ea4ada7aafd6185",
         "sha256": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c476f546d1103f09b21a65bac01a4f97b8be91fe53a0b7cf7723faa1835942b5"
     }
   }
