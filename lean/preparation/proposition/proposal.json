@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T=(V,E)$ be a finite tree with at least two vertices.",
+      "id": "finite-tree",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n → ∀ (G : SimpleGraph (Fin n)), G.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A spine is a diametral path containing every vertex of degree at least three. A tree with a spine is called spinal.",
+      "id": "spine",
+      "lean_fragment": "  P.IsPath ∧ P.length = G.diam ∧\n    ∀ v, 3 ≤ (G.neighborSet v).ncard → v ∈ P.support",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive edge weights $w$, give $T$ the weighted combinatorial Laplacian\n$$\n(L_wu)(v)=\\sum_{z:\\{v,z\\}\\in E} w_{\\{v,z\\}}\\bigl(u(v)-u(z)\\bigr).\n$$",
+      "id": "weighted-laplacian",
+      "lean_fragment": "noncomputable def pinedaWeightedLaplacian {n : ℕ} (G : SimpleGraph (Fin n))\n    (w : Fin n → Fin n → ℝ) (u : Fin n → ℝ) (v : Fin n) : ℝ := by\n  classical\n  exact ∑ z : Fin n, if G.Adj v z then w v z * (u v - u z) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Fiedler vector is any nonzero real eigenvector for the smallest positive eigenvalue of $L_w$.",
+      "id": "first-positive-eigenvalue",
+      "lean_fragment": "  ∀ (u : Fin n → ℝ) (eigenvalue : ℝ),\n    u ≠ 0 →\n    0 < eigenvalue →\n    (∑ v, u v) = 0 →\n    (∀ v, pinedaWeightedLaplacian G w u v = eigenvalue * u v) →\n    (∀ x : Fin n → ℝ, (∑ v, x v) = 0 →\n      eigenvalue * (∑ v, x v ^ 2) ≤ ∑ v, x v * pinedaWeightedLaplacian G w x v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every Fiedler vector $u$ of every spinal tree with arbitrary positive edge weights satisfy\n$$\nd_T(x,y)=\\operatorname{diam}(T)\n$$\nfor every global maximum vertex $x$ and every global minimum vertex $y$ of $u$?",
+      "id": "all-extrema-pairs",
+      "lean_fragment": "    ∀ a b, (∀ v, u v ≤ u a) → (∀ v, u b ≤ u v) → G.dist a b = G.diam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every Fiedler vector $u$ of every spinal tree with arbitrary positive edge weights satisfy\n$$\nd_T(x,y)=\\operatorname{diam}(T)\n$$\nfor every global maximum vertex $x$ and every global minimum vertex $y$ of $u$?",
+      "id": "arbitrary-positive-weights",
+      "lean_fragment": "      (∀ v z, G.Adj v z → w v z = w z v) →\n      (∀ v z, G.Adj v z → 0 < w v z) →\n      ((∃ (a b : Fin n) (P : G.Walk a b), pinedaIsSpine G P) →\n        pinedaDiametralExtrema G w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the same assertion hold at least when the weights are constant along each pendant path attached to a spine?",
+      "id": "constant-pendant-paths",
+      "lean_fragment": "      ((∃ (a b : Fin n) (P : G.Walk a b),\n        pinedaIsSpine G P ∧ pinedaConstantPendantWeights G w P) →\n        pinedaDiametralExtrema G w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the restricted case, there must be a spine such that on each pendant path attached to it all edges have the same weight, including the edge from the root on the spine. Different pendant paths may have different weights, and the weights on the spine can vary.",
+      "id": "pendant-attachment-weights",
+      "lean_fragment": "  ∀ v, v ∉ P.support → ∀ x y, G.Adj v x → G.Adj v y → w v x = w v y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7578171058b208c6b441b4db1ea4ada7aafd6185",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement covers arbitrary positive edge weights and the restriction that the weights are constant on each pendant path attached to a spine. Both clauses use the ordinary weighted combinatorial Laplacian and count edges in distances.",
+      "credit": "Santiago Pineda Montoya, Edisson Gallego González, Jaiberth Porras Barrera and Johan Heriberto Rúa Muñoz proved the unweighted theorem and posed both weighted extensions. Trureturing contributors documented an exact five vertex counterexample following a spectral construction of Lin and Shirazi.",
+      "motivation": "The question asks whether positive changes in edge conductances preserve the diameter distance between all maximum and minimum vertices of every Fiedler vector of a spinal tree.",
+      "statement": "Let $T=(V,E)$ be a finite tree with at least two vertices. A spine is a diametral path containing every vertex of degree at least three. A tree with a spine is called spinal.\n\nFor positive edge weights $w$, give $T$ the weighted combinatorial Laplacian\n$$\n(L_wu)(v)=\\sum_{z:\\{v,z\\}\\in E} w_{\\{v,z\\}}\\bigl(u(v)-u(z)\\bigr).\n$$\nA Fiedler vector is any nonzero real eigenvector for the smallest positive eigenvalue of $L_w$.\n\nDoes every Fiedler vector $u$ of every spinal tree with arbitrary positive edge weights satisfy\n$$\nd_T(x,y)=\\operatorname{diam}(T)\n$$\nfor every global maximum vertex $x$ and every global minimum vertex $y$ of $u$? Does the same assertion hold at least when the weights are constant along each pendant path attached to a spine?",
+      "title": "Diametral Fiedler extrema in positively weighted spinal trees (Pineda Montoya et al., Question 9.1)"
+    },
+    "zh": {
+      "contribution": "形式陈述同时覆盖任意正边权与各悬挂路径内部权重恒定的情形。两项都用加权组合拉普拉斯算子，底层树的距离和直径都按边数计算。",
+      "credit": "Santiago Pineda Montoya、Edisson Gallego González、Jaiberth Porras Barrera 和 Johan Heriberto Rúa Muñoz 证明了无权定理并提出两种加权推广。Trureturing 贡献者借助 Lin 与 Shirazi 的谱构造给出了精确的五顶点反例。",
+      "motivation": "原题检验改变各边的正权重后，脊树的每个 Fiedler 向量的任意全局最大值顶点与任意全局最小值顶点之间的距离是否仍等于树的直径。",
+      "statement": "设 $T=(V,E)$ 是一棵至少有两个顶点的有限树。包含所有度数至少为三的顶点、且长度等于直径的路径称为脊。具有脊的树称为脊树。\n\n给每条边赋正权 $w$，加权组合拉普拉斯算子定义为\n$$\n(L_wu)(v)=\\sum_{z:\\{v,z\\}\\in E} w_{\\{v,z\\}}\\bigl(u(v)-u(z)\\bigr).\n$$\nFiedler 向量是 $L_w$ 的最小正特征值所对应的任意非零实特征向量。\n\n对于任意正权脊树及其任意 Fiedler 向量 $u$，是否对 $u$ 的任一全局最大值顶点 $x$ 和任一全局最小值顶点 $y$ 都满足下式？\n$$\nd_T(x,y)=\\operatorname{diam}(T).\n$$\n若要求沿附着在某条脊上的每条悬挂路径权重恒定，上述结论是否成立？",
+      "title": "正权脊树的 Fiedler 向量极值是否实现直径（Pineda Montoya 等，问题 9.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120347-EE0D-PinedaMontoyaWeightedSpinalFiedlerExtrema",
+  "review_scope": {
+    "boundary_cases": "Two vertex trees, equal extremal entries, multiple eigenvectors, trees with no pendant paths and single edge attachments are within scope.",
+    "correspondence": {
+      "conclusion": "For each Fiedler vector in each regime, every global maximum vertex and every global minimum vertex are separated by the unweighted diameter.",
+      "correspondence": "The finite tree is labelled by an initial segment of the natural numbers. The operator is given by the adjacent vertex sum. The positive eigenvalue and zero sum Rayleigh bound identify all vectors in the Fiedler eigenspace.",
+      "definitions": "A spine is a diameter length simple path containing all branching vertices. The weighted combinatorial Laplacian uses counting measure, and Fiedler vectors correspond to its first positive eigenvalue.",
+      "hypotheses": "The finite tree has at least two vertices and all edges have one positive weight each. The restricted branch requires one spine with constant weights within each attached pendant path.",
+      "reviewer": "site-review-EBpNeHmjprQSfICDb9ptkJPVV4bkY0e0N2KumARv-jM",
+      "scope": "The target houses the two affirmative assertions of Question Nine dot One. The restricted counterexample falls within the unrestricted domain as well. Question Nine dot Two is a separate question about metric trees.",
+      "source_statement": "Question Nine dot One on page seventeen asks whether the diametral extrema conclusion of Theorem A holds with arbitrary positive edge weights or at least with constant weights along each pendant path."
+    },
+    "dependencies": "The correspondence uses the original definition of spine, the pendant path decomposition, and the spectral theorem for positive weighted combinatorial Laplacians. The later refutation is a separate proof contribution.",
+    "domains": "Finite undirected simple trees with at least two vertices, real positive edge weights, real vertex functions and distances counted in edges.",
+    "nonvacuity": "A two vertex edge with positive weight meets the tree and weight hypotheses and has a nonzero Fiedler vector. The archived five vertex witness also meets the restricted hypotheses.",
+    "preparer": "site-publication-7578171058b208c6b441b4db1ea4ada7aafd6185",
+    "reviewer": "site-review-EBpNeHmjprQSfICDb9ptkJPVV4bkY0e0N2KumARv-jM",
+    "source_sha256": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f",
+    "target_digest": "c476f546d1103f09b21a65bac01a4f97b8be91fe53a0b7cf7723faa1835942b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santiago Pineda Montoya",
+      "Edisson Gallego González",
+      "Jaiberth Porras Barrera",
+      "Johan Heriberto Rúa Muñoz"
+    ],
+    "locator": "arXiv:2612.02764v1, §9, p. 17, Question 9.1 (both weighting regimes). Theorem A and Definition 1.1 appear in §1.2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz proved the unweighted Theorem A and posed both weighted extensions. The TrureTuring dossier supplies an exact five-vertex counterexample to both extensions. Lin and Shirazi's Type I construction supplies the spectral mechanism used in the dossier.",
+    "revision": "7578171058b208c6b441b4db1ea4ada7aafd6185",
+    "sha256": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f"
+  },
+  "source_digest": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f",
+  "sources": {
+    "README.md": {
+      "sha256": "833198da1bad00a41b4ce43c04f2ddc357e46f8abd63aa3dac739f3a7147512f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Diam\nimport Mathlib.Data.Set.Card\n\nopen scoped BigOperators\n\n/-- A diametral simple path containing every vertex of degree at least three. -/\ndef pinedaIsSpine {n : ℕ} (G : SimpleGraph (Fin n)) {a b : Fin n}\n    (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ P.length = G.diam ∧\n    ∀ v, 3 ≤ (G.neighborSet v).ncard → v ∈ P.support\n\n/-- The weighted combinatorial Laplacian with counting measure on vertices. -/\nnoncomputable def pinedaWeightedLaplacian {n : ℕ} (G : SimpleGraph (Fin n))\n    (w : Fin n → Fin n → ℝ) (u : Fin n → ℝ) (v : Fin n) : ℝ := by\n  classical\n  exact ∑ z : Fin n, if G.Adj v z then w v z * (u v - u z) else 0\n\n/-- The two positive assertions in Question 9.1 use this same extrema condition. -/\ndef pinedaDiametralExtrema {n : ℕ} (G : SimpleGraph (Fin n))\n    (w : Fin n → Fin n → ℝ) : Prop :=\n  ∀ (u : Fin n → ℝ) (eigenvalue : ℝ),\n    u ≠ 0 →\n    0 < eigenvalue →\n    (∑ v, u v) = 0 →\n    (∀ v, pinedaWeightedLaplacian G w u v = eigenvalue * u v) →\n    (∀ x : Fin n → ℝ, (∑ v, x v) = 0 →\n      eigenvalue * (∑ v, x v ^ 2) ≤ ∑ v, x v * pinedaWeightedLaplacian G w x v) →\n    ∀ a b, (∀ v, u v ≤ u a) → (∀ v, u b ≤ u v) → G.dist a b = G.diam\n\n/-- Constancy on every attached pendant path, tested at its off-spine vertices. -/\ndef pinedaConstantPendantWeights {n : ℕ} (G : SimpleGraph (Fin n))\n    (w : Fin n → Fin n → ℝ) {a b : Fin n} (P : G.Walk a b) : Prop :=\n  ∀ v, v ∉ P.support → ∀ x y, G.Adj v x → G.Adj v y → w v x = w v y\n\n/-- Pineda Montoya et al., Question 9.1, arXiv:2612.02764v1, page 17. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (G : SimpleGraph (Fin n)), G.IsTree →\n    ∀ w : Fin n → Fin n → ℝ,\n      (∀ v z, G.Adj v z → w v z = w z v) →\n      (∀ v z, G.Adj v z → 0 < w v z) →\n      ((∃ (a b : Fin n) (P : G.Walk a b), pinedaIsSpine G P) →\n        pinedaDiametralExtrema G w) ∧\n      ((∃ (a b : Fin n) (P : G.Walk a b),\n        pinedaIsSpine G P ∧ pinedaConstantPendantWeights G w P) →\n        pinedaDiametralExtrema G w)\n",
+    "state": "preparing",
+    "target_digest": "c476f546d1103f09b21a65bac01a4f97b8be91fe53a0b7cf7723faa1835942b5"
+  },
+  "target_id": "proposition"
+}
